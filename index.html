@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CKD Prediction</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            background-color: #f4f4f9; /* Fallback color */
+        }
+        .header {
+            width: 100%;
+            background-color: #00ff8d;
+            padding: 30px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .header .btn {
+            position: absolute;
+            top: 50%;
+            right: 40px;
+            transform: translateY(-50%);
+            padding: 12px 25px;
+            font-size: 1.1em;
+            text-decoration: none;
+            background-color: #fff;
+            color: #1a1a1a;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .header .btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-50%) scale(1.05);
+        }
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 100px 20px 20px; /* Adjust padding to make space for header and footer */
+        }
+        .main-content h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 4em;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin: 0;
+        }
+        .main-content p.tagline {
+            font-size: 1.5em;
+            color: #555;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            max-width: 800px;
+            width: 90%;
+            text-align: left;
+            margin-bottom: 50px;
+        }
+        .info-card h3 {
+            color: #00ff8d;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .info-card ul li {
+            background: #f8f9fa;
+            border-left: 5px solid #00ff8d;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        .info-card ul li:hover {
+            background-color: #e9ecef;
+        }
+        .footer {
+            width: 100%;
+            background-color: #00ff8d;
+            color: #1a1a1a;
+            text-align: center;
+            padding: 15px 0;
+            position: fixed;
+            bottom: 0;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="{{ url_for('login') }}" class="btn">Sign In</a>
+    </div>
+    <div class="main-content">
+        <h1>Chronic Kidney Disease Prediction</h1>
+        <p class="tagline">A professional tool for rural labs to predict CKD.</p><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+        
+        <div class="info-card">
+            <h3>Kidney Functions & Common Issues</h3>
+            <p style="text-align: center; margin-bottom: 20px;">The kidneys are vital organs that perform many essential functions. Here are some of their key roles and common problems.</p>
+            <div style="display: flex; justify-content: space-around; gap: 20px; flex-wrap: wrap;">
+                <div style="flex-basis: 45%;">
+                    <h4>Key Kidney Features</h4>
+                    <ul>
+                        <li><i class="fas fa-filter"></i> Filters blood to remove waste products</li>
+                        <li><i class="fas fa-balance-scale"></i> Maintains body's fluid and electrolyte balance</li>
+                        <li><i class="fas fa-tint"></i> Produces urine to excrete waste</li>
+                        <li><i class="fas fa-medkit"></i> Produces hormones that control blood pressure</li>
+                    </ul>
+                </div>
+                <div style="flex-basis: 45%;">
+                    <h4>Common Kidney Issues</h4>
+                    <ul>
+                        <li><i class="fas fa-exclamation-triangle"></i> Chronic Kidney Disease (CKD)</li>
+                        <li><i class="fas fa-stone"></i> Kidney Stones</li>
+                        <li><i class="fas fa-bacteria"></i> Urinary Tract Infections (UTIs)</li>
+                        <li><i class="fas fa-heartbeat"></i> Hypertension (High Blood Pressure)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2025 CKD Prediction. All Rights Reserved.</p>
+    </div>
+</body>
+</html>

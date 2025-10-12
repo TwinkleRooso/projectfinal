@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .report {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            width: 90%;
+            text-align: left;
+        }
+        .report h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+            text-align: center;
+        }
+        .report p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .report p b {
+            font-weight: 600;
+        }
+        .report .status {
+            font-weight: bold;
+            font-size: 0.9em;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        .report .normal {
+            color: #1a7e00;
+            background-color: #e6f7e6;
+        }
+        .report .high {
+            color: #b30000;
+            background-color: #ffe6e6;
+        }
+        .report .low {
+            color: #e68a00;
+            background-color: #fff2e6;
+        }
+        .btn-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 25px;
+            background-color: #00ff8d;
+            color: #1a1a1a;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin: 0 10px;
+        }
+        .btn:hover {
+            background-color: #00e67e;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="report">
+        <h2>Patient Report</h2>
+        <p><b>ID:</b> {{ report.id }}</p>
+        <p><b>Name:</b> {{ report.name }}</p>
+        <p><b>Age:</b> {{ report.age }}</p>
+        <p><b>Date of Birth:</b> {{ report.dob }}</p>
+        <p><b>Date:</b> {{ report.date }}</p>
+        
+        <h3>Test Values:</h3>
+        <p><b>Creatinine:</b> {{ report.creatinine }} mg/dL 
+            {% if 'creatinine' in report.comparison %}
+                <span class="status {{ report.comparison.creatinine | lower }}">{{ report.comparison.creatinine }}</span>
+            {% endif %}
+        </p>
+        
+        <p><b>BUN:</b> {{ report.bun }} mg/dL
+            {% if 'bun' in report.comparison %}
+                <span class="status {{ report.comparison.bun | lower }}">{{ report.comparison.bun }}</span>
+            {% endif %}
+        </p>
+
+        <p><b>GFR:</b> {{ report.gfr }} mL/min/1.73m²
+            {% if 'gfr' in report.comparison %}
+                <span class="status {{ report.comparison.gfr | lower }}">{{ report.comparison.gfr }}</span>
+            {% endif %}
+        </p>
+
+        <p><b>Urine Output:</b> {{ report.urine_output }} L/day</p>
+        <p><b>Diabetes:</b> {{ report.diabetes }}</p>
+        <p><b>Hypertension:</b> {{ report.hypertension }}</p>
+
+        <hr style="border-color: #ddd; margin: 25px 0;">
+
+        <h3>Prediction Result:</h3>
+        <p style="font-size: 1.5em; font-weight: bold;">{{ report.result }}</p>
+
+        <div class="btn-container">
+            <a href="{{ url_for('history') }}" class="btn">View History</a>
+            <a href="{{ url_for('download_report', patient_id=report.id) }}" class="btn">Download PDF</a>
+        </div>
+    </div>
+</body>
+</html>
